@@ -8,7 +8,7 @@
 </h1>
 
 **A ready-made AI foundation for your projects: model, tools, memory, scheduler, channels and an MCP bridge in one service.**
-A **Komuta Stack**: one `komuta.yaml` on Komuta, a few commands locally. You can plug this AI foundation into your own projects and other Komuta Stacks with little effort.
+A **Komuta Stack**: one `komuta.yaml` on [Komuta](https://komuta.io), a few commands locally. You can plug this AI foundation into your own projects and other Komuta Stacks with little effort.
 
 [![Install on Komuta](https://img.shields.io/badge/Install%20on%20Komuta-0A7EA4?style=for-the-badge&logoColor=white)](https://console.komuta.io/stacks/new?template=https://github.com/mustafazahter/km-ai/blob/main/komuta.yaml)
 

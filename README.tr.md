@@ -8,7 +8,7 @@
 </h1>
 
 **Projelerin için hazır bir AI altyapısı: model, araçlar, hafıza, zamanlayıcı, kanallar ve MCP köprüsü tek serviste.**
-Bir **Komuta Stack**'i: tek `komuta.yaml` ile Komuta'da, birkaç komutla yerelde. Bu AI altyapısını kendi projelerine ve diğer Komuta Stack'lerine kolayca entegre edebilirsin.
+Bir **Komuta Stack**'i: tek `komuta.yaml` ile [Komuta](https://komuta.io/tr)'da, birkaç komutla yerelde. Bu AI altyapısını kendi projelerine ve diğer Komuta Stack'lerine kolayca entegre edebilirsin.
 
 [![Komuta'ya kur](https://img.shields.io/badge/Komuta%27ya%20kur-0A7EA4?style=for-the-badge&logoColor=white)](https://console.komuta.io/stacks/new?template=https://github.com/mustafazahter/km-ai/blob/main/komuta.yaml)
 
