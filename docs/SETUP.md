@@ -38,9 +38,9 @@ For another provider (OpenAI, Groq, DeepSeek, local Ollama...): [LLM-PROVIDERS.m
 
 1. **Fork** this repo on GitHub (Komuta builds from source).
 2. In the Komuta panel, create a **project** (a Stack does not create a project) and connect your GitHub account (Git connection).
-3. In `komuta.yaml`, fill in the three placeholders: `<proje-adi>` (project name), `<git-baglanti-adi>` (Git connection name), `<kullanici>` (user; the owner of your fork).
-4. (Optional) Validate locally: `.venv/bin/python ../stack-spec/tools/validate_stack.py komuta.yaml`.
-5. `console.komuta.io/stacks/new` → **Source** (UI label: "Kaynak") → paste the file into the **komuta.yaml** box → **Review the plan** (UI label: "Planı incele").
+3. You do **not** need to fill the three placeholders (`<proje-adi>`, `<git-baglanti-adi>`, `<kullanici>`) in `komuta.yaml` by hand; filling them yourself first stays possible and optional. The console asks for them in step 5.
+4. (Optional) Validate locally: `.venv/bin/python ../stack-spec/tools/validate_stack.py komuta.yaml --allow-placeholders`.
+5. `console.komuta.io/stacks/new` → **Source** (UI label: "Kaynak") → paste the file into the **komuta.yaml** box (or upload it) → **Create plan** (UI label: "Plan oluştur"). Before the plan is created, the console opens a window and asks for the values the YAML leaves open: the **project** (project picker), the **Git connection** (connection picker) and the **repository** (one pick from that connection's repo list: your fork); free-text values the file leaves open are kept as they are if you leave them empty. It writes your answers into the YAML; nothing runs until you approve the plan. Once the repo is public you can open it with one link: `https://console.komuta.io/stacks/new?template=https://github.com/mustafazahter/km-ai/blob/main/komuta.yaml` (the file must be public and at most 1 MiB; the repo is private for now, so this link does not work yet).
 6. **Publish** (UI label: "Yayınla"; there is no required Secret). When the build finishes, the service is ready at `/health`.
 7. Service → **Logs** (UI label: "Loglar"): find the `Kurulum kodu` ("Setup code") line. Open `https://<servis-adresi>/ui/` (service address; Komuta sign-in first), set the panel password with the code and follow the wizard: channel choice, setup of the chosen channel (for Telegram the token and chat id), AI provider, search ([ADMIN-UI.md](ADMIN-UI.md)). If you want to supply values as Secrets, use `examples/komuta-env-ile.yaml`.
 

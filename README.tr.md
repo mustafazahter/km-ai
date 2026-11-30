@@ -85,12 +85,18 @@ flowchart LR
 ### Yol A — Komuta (önerilen)
 
 1. Bu repoyu **fork**'la. Komuta panelinde bir **proje** aç ve GitHub bağlantını kur ([hızlı başlangıç](https://komuta.io/tr/docs/getting-started/quick-start)).
-2. `komuta.yaml` içinde `<proje-adi>`, `<git-baglanti-adi>`, `<kullanici>` yer tutucularını doldur.
-3. `console.komuta.io/stacks/new` → **Kaynak** → **komuta.yaml** kutusuna dosyayı yapıştır → **Planı incele** ([Stacks belgesi](https://komuta.io/tr/docs/stacks/stacks), [komuta.yaml başvurusu](https://komuta.io/tr/docs/stacks/stack-manifest-reference)).
+2. Yer tutucuları (`<proje-adi>`, `<git-baglanti-adi>`, `<kullanici>`) elle doldurman **gerekmez**. `komuta.yaml`'ı önceden elle doldurmak yine mümkündür ve isteğe bağlıdır.
+3. `console.komuta.io/stacks/new` → **Kaynak** → **komuta.yaml** kutusuna dosyayı yapıştır (ya da dosyayı yükle) → **Plan oluştur**. Plan oluşmadan önce konsol bir pencere açıp YAML'ın açık bıraktığı değerleri sorar: **proje**, **Git bağlantısı** ve **repo** (o bağlantının repo listesinden tek seçim, fork'un); cevaplarını YAML'a yazar. Plan onaylanana kadar hiçbir şey çalışmaz ([Stacks belgesi](https://komuta.io/tr/docs/stacks/stacks), [komuta.yaml başvurusu](https://komuta.io/tr/docs/stacks/stack-manifest-reference)).
 4. **Yayınla.** Zorunlu Secret yok. Varsayılan manifestte [otomatik dağıtım](https://komuta.io/tr/docs/services/service-auto-deploy) açıktır: depoya her `git push` servisi yeniden yayınlar; açık panel sekmesi yeni sürümü görünce kendini yeniler; eski sürüm yenisi hazır olana dek hizmet verir ([sıfır kesintili yayın](https://komuta.io/tr/blog/komuta-ekibi/zero-downtime-blue-green-deployment)).
 5. Servisin **Loglar** sekmesinden `Kurulum kodu`nu al, `https://<servis-adresi>/ui/` aç (önce Komuta girişi), kodla panel parolasını belirle. Sihirbaz önce hangi kanaldan konuşacağını sorar (Telegram, WhatsApp, Teams, Slack, e-posta ya da yalnız panel) ve **seçtiğin kanalın kurulumuyla devam eder** (Telegram için token ve sohbet kimliği: [@BotFather](docs/tr/SETUP.md#1-telegram-bot-tokenı); WhatsApp, Teams, Slack, e-posta: [docs/tr/CHANNELS.md](docs/tr/CHANNELS.md)); sonra yapay zekâ sağlayıcısını ve aramayı sorar. Kanal bağlamadan da panelin **Sohbet** sayfasından hemen konuşabilirsin, diğer kanalları sonradan **Kanallar** sayfasından eklersin. Hepsini Secret/ortam değişkeniyle vermek istersen: [`examples/komuta-env-ile.yaml`](examples/komuta-env-ile.yaml); değişkenler için [Komuta ortam değişkenleri belgesi](https://komuta.io/tr/docs/services/services-environment-variables).
 
-Konsolda URL ile ön-doldurma yoktur; manifest yapıştırılır. MCP ile kurulum ve ayrıntılar: [docs/tr/SETUP.md](docs/tr/SETUP.md). Komuta tarafı: [Stacks](https://komuta.io/tr/docs/stacks/stacks), [yeni servis rehberi](https://komuta.io/tr/docs/services/new-service-guide), [MCP kurulumu](https://komuta.io/tr/docs/mcp/mcp-setup).
+**"Komuta'ya kur" bağlantısı (repo public olunca çalışır).** Konsol, herkese açık bir GitHub dosyasından şablon açabilir (en çok 1 MiB; bağlantı yalnız dosyayı önceden yükler, onayın olmadan hiçbir şey çalışmaz):
+
+```
+https://console.komuta.io/stacks/new?template=https://github.com/mustafazahter/km-ai/blob/main/komuta.yaml
+```
+
+Repo şimdilik özel (private) olduğu için bağlantı henüz çalışmaz; public olana kadar manifesti yapıştır. MCP ile kurulum ve ayrıntılar: [docs/tr/SETUP.md](docs/tr/SETUP.md). Komuta tarafı: [Stacks](https://komuta.io/tr/docs/stacks/stacks), [yeni servis rehberi](https://komuta.io/tr/docs/services/new-service-guide), [MCP kurulumu](https://komuta.io/tr/docs/mcp/mcp-setup).
 
 ### Yol B — Docker compose (yerel)
 

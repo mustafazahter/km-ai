@@ -10,7 +10,8 @@
 #  https://<servis-adresi>/ui/ adresinde panel parolasını belirle; sihirbaz
 #  Telegram, sohbet, model ve aramayı sorar. Köprü/MCP/webhook varsayılan KAPALI.
 #
-#  Doldur: <proje-adi>, <git-baglanti-adi>, <kullanici>. Doğrula:
+#  Yer tutucuları elle doldurman GEREKMEZ: 'Plan oluştur'a basınca konsol önce proje, Git bağlantısı ve repo'yu
+#  sorar, cevapları buraya yazar; plan onaylanana kadar hiçbir şey çalışmaz. İstersen önceden elle doldur. Doğrula:
 #      python <stack-spec>/tools/validate_stack.py . --allow-placeholders
 #  Kurallar: stack-spec/docs/KOMUTA-YAML.md · Panel: docs/ADMIN-UI.md
 # ============================================================================

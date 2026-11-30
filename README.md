@@ -87,12 +87,18 @@ flowchart LR
 ### Path A — Komuta (recommended)
 
 1. **Fork** this repo. Create a **project** in the Komuta console and connect GitHub ([quick start](https://komuta.io/docs/getting-started/quick-start)).
-2. Fill the placeholders `<proje-adi>` (project), `<git-baglanti-adi>` (git connection), `<kullanici>` (GitHub user) in `komuta.yaml`.
-3. `console.komuta.io/stacks/new` → **Kaynak** (Source) → paste into the **komuta.yaml** box → **Planı incele** (review plan) ([Stacks docs](https://komuta.io/docs/stacks/stacks), [komuta.yaml reference](https://komuta.io/docs/stacks/stack-manifest-reference)).
+2. You do **not** need to fill the placeholders by hand (`<proje-adi>`, `<git-baglanti-adi>`, `<kullanici>`). Filling `komuta.yaml` yourself first is still possible and optional.
+3. `console.komuta.io/stacks/new` → **Kaynak** (Source) → paste into the **komuta.yaml** box (or upload the file) → **Plan oluştur** (create plan). Before the plan is created, the console opens a window and asks for the values the YAML leaves open: the **project**, the **Git connection** and the **repository** (one pick from that connection's repo list, your fork); it writes your answers into the YAML. Nothing runs until you approve the plan ([Stacks docs](https://komuta.io/docs/stacks/stacks), [komuta.yaml reference](https://komuta.io/docs/stacks/stack-manifest-reference)).
 4. **Yayınla** (publish). No required Secrets. [Auto deploy](https://komuta.io/docs/services/service-auto-deploy) is on in the default manifest, so every `git push` redeploys the service; an open panel tab reloads itself on the new version while the old one keeps serving until the new one is ready ([zero-downtime rollouts](https://komuta.io/blog/komuta-ekibi/zero-downtime-blue-green-deployment)).
 5. Take the `Kurulum kodu` (setup code) from the service's **Logs** tab, open `https://<service-address>/ui/` (Komuta sign-in first) and set the panel password with it. The wizard first asks which channel you will talk through (Telegram, WhatsApp, Teams, Slack, e-mail or panel only) and **continues with the setup of the channel you pick** (Telegram needs a token and chat id: [@BotFather](docs/SETUP.md#1-telegram-bot-token); WhatsApp, Teams, Slack, e-mail: [docs/CHANNELS.md](docs/CHANNELS.md)); then it asks for the AI provider and search. You can talk to it right away from the panel's **Chat** page without any channel, and add the other channels later from the **Channels** page. To pass everything as Secrets/environment instead: [`examples/komuta-env-ile.yaml`](examples/komuta-env-ile.yaml); variables: [Komuta environment variables docs](https://komuta.io/docs/services/services-environment-variables).
 
-The console has no URL prefill; you paste the manifest. Installation with MCP and details: [docs/SETUP.md](docs/SETUP.md). On the Komuta side: [Stacks](https://komuta.io/docs/stacks/stacks), [new service guide](https://komuta.io/docs/services/new-service-guide), [MCP setup](https://komuta.io/docs/mcp/mcp-setup).
+**"Install on Komuta" link (works once the repo is public).** The console can open a template from a public GitHub file (at most 1 MiB; the link only pre-loads the file, nothing runs without your approval):
+
+```
+https://console.komuta.io/stacks/new?template=https://github.com/mustafazahter/km-ai/blob/main/komuta.yaml
+```
+
+This repo is private for now, so the link does not work yet; paste the manifest until it is public. Installation with MCP and details: [docs/SETUP.md](docs/SETUP.md). On the Komuta side: [Stacks](https://komuta.io/docs/stacks/stacks), [new service guide](https://komuta.io/docs/services/new-service-guide), [MCP setup](https://komuta.io/docs/mcp/mcp-setup).
 
 ### Path B — Docker compose (local)
 
