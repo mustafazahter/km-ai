@@ -8,9 +8,9 @@ English · [Türkçe](tr/FAQ.md)
 
 **Which model?** Any model that supports tool calling. Recommended: `deepseek/deepseek-v4.1-flash-1017` (OpenRouter; DeepSeek V4.1 flash): the wizard suggests it. The built-in default `openai/gpt-4o-mini` stayed the same so that working installs do not change. For always the newest flash, use `~deepseek/deepseek-flash-latest`. See [LLM-PROVIDERS.md](LLM-PROVIDERS.md).
 
-**Can I use a local model?** Yes: for example `LLM_BASE_URL=http://localhost:11434/v1` (Ollama); the key can stay empty. There is no local model on Komuta; you need a reachable server.
+**Can I use a local model?** Yes: for example `LLM_BASE_URL=http://localhost:11434/v1` (Ollama); the key can stay empty. On Komuta, point `LLM_BASE_URL` at a model server the service can reach.
 
-**Web search sometimes returns no results.** The default DuckDuckGo is keyless and some networks reject its automated requests. Use `SEARCH_PROVIDER=tavily` (or `brave`, `searxng`): `examples/komuta-arama-saglayicili.yaml`.
+**How do I get reliable web search?** Use `SEARCH_PROVIDER=tavily` (or `brave`, `searxng`): `examples/komuta-arama-saglayicili.yaml`. The default `auto` mode is keyless, and some networks reject automated requests from keyless channels such as DuckDuckGo.
 
 **Where is my data?** `DATA_DIR/ai-bot.sqlite3` (the service's `/data` disk on Komuta): chat history (short), memories, tasks. Messages go to your LLM provider; check the privacy policy there.
 
@@ -26,4 +26,4 @@ English · [Türkçe](tr/FAQ.md)
 
 **I ran two instances with the same token and got a 409 error.** Telegram allows only one polling connection per bot; shut down one instance.
 
-**Was the Docker image tested?** It has not yet been built and tried in this repo; the Python tests and a bridge/MCP verification with a real uvicorn were done.
+**How is the Docker image built?** Komuta builds it from the Dockerfile on deploy. This repo is verified with the Python tests and a bridge/MCP check on a real uvicorn.

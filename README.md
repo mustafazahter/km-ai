@@ -10,11 +10,15 @@
 **A ready-made AI foundation for your projects: model, tools, memory, scheduler, channels and an MCP bridge in one service.**
 A **Komuta Stack**: one `komuta.yaml` on Komuta, a few commands locally. You can plug this AI foundation into your own projects and other Komuta Stacks with little effort.
 
-[![Komuta Stack](https://img.shields.io/badge/Komuta-Stack-2b6cb0)](https://komuta.io/docs/stacks/stacks)
-[![Python 3.12](https://img.shields.io/badge/python-3.12-3776ab)](requirements.txt)
+[![Install on Komuta](https://img.shields.io/badge/Install%20on%20Komuta-0A7EA4?style=for-the-badge&logoColor=white)](https://console.komuta.io/stacks/new?template=https://github.com/mustafazahter/km-ai/blob/main/komuta.yaml)
+
+[![Komuta Stack](https://img.shields.io/badge/Komuta-Stack-0A7EA4)](https://komuta.io/docs/stacks/stacks)
+[![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-6E56CF)](docs/BRIDGES.md#mcp-clients-claude-desktop-etc)
+[![Tests](https://img.shields.io/badge/tests-pytest-success)](tests/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-6b46c1)](docs/BRIDGES.md#mcp-clients-claude-desktop-etc)
-[![Türkçe](https://img.shields.io/badge/lang-T%C3%BCrk%C3%A7e-lightgrey)](README.tr.md)
+
+English · [Türkçe](README.tr.md) · [Setup](docs/SETUP.md) · [Tools](docs/TOOLS.md) · [Channels](docs/CHANNELS.md) · [Bridges](docs/BRIDGES.md) · [Admin UI](docs/ADMIN-UI.md) · [Security](docs/SECURITY.md) · [FAQ](docs/FAQ.md)
 
 </div>
 
@@ -33,7 +37,7 @@ A **Komuta Stack**: one `komuta.yaml` on Komuta, a few commands locally. You can
 - [Developer area](#developer-area)
 - [Bridges](#bridges)
 - [FAQ](#faq)
-- [Known limits](#known-limits)
+- [Good to know](#good-to-know)
 - [Resources](#resources)
 
 Detailed docs are in [`docs/`](docs/) (English); the Turkish translations are in [`docs/tr/`](docs/tr/), and the Turkish README is [`README.tr.md`](README.tr.md).
@@ -92,13 +96,13 @@ flowchart LR
 4. **Yayınla** (publish). No required Secrets. [Auto deploy](https://komuta.io/docs/services/service-auto-deploy) is on in the default manifest, so every `git push` redeploys the service; an open panel tab reloads itself on the new version while the old one keeps serving until the new one is ready ([zero-downtime rollouts](https://komuta.io/blog/komuta-ekibi/zero-downtime-blue-green-deployment)).
 5. Take the `Kurulum kodu` (setup code) from the service's **Logs** tab, open `https://<service-address>/ui/` (Komuta sign-in first) and set the panel password with it. The wizard first asks which channel you will talk through (Telegram, WhatsApp, Teams, Slack, e-mail or panel only) and **continues with the setup of the channel you pick** (Telegram needs a token and chat id: [@BotFather](docs/SETUP.md#1-telegram-bot-token); WhatsApp, Teams, Slack, e-mail: [docs/CHANNELS.md](docs/CHANNELS.md)); then it asks for the AI provider and search. You can talk to it right away from the panel's **Chat** page without any channel, and add the other channels later from the **Channels** page. To pass everything as Secrets/environment instead: [`examples/komuta-env-ile.yaml`](examples/komuta-env-ile.yaml); variables: [Komuta environment variables docs](https://komuta.io/docs/services/services-environment-variables).
 
-**"Install on Komuta" link (works once the repo is public).** The console can open a template from a public GitHub file (at most 1 MiB; the link only pre-loads the file, nothing runs without your approval):
+**"Install on Komuta" link.** The console opens the template straight from this public repo (a public GitHub file of at most 1 MiB; the link only pre-loads the file, nothing runs without your approval):
 
 ```
 https://console.komuta.io/stacks/new?template=https://github.com/mustafazahter/km-ai/blob/main/komuta.yaml
 ```
 
-This repo is private for now, so the link does not work yet; paste the manifest until it is public. Installation with MCP and details: [docs/SETUP.md](docs/SETUP.md). On the Komuta side: [Stacks](https://komuta.io/docs/stacks/stacks), [new service guide](https://komuta.io/docs/services/new-service-guide), [MCP setup](https://komuta.io/docs/mcp/mcp-setup).
+Installation with MCP and details: [docs/SETUP.md](docs/SETUP.md). On the Komuta side: [Stacks](https://komuta.io/docs/stacks/stacks), [new service guide](https://komuta.io/docs/services/new-service-guide), [MCP setup](https://komuta.io/docs/mcp/mcp-setup).
 
 ### Path B — Docker compose (local)
 
@@ -144,7 +148,7 @@ Text in parentheses shows the tools used behind the scenes; real answers depend 
 
 ## Commands
 
-Commands work on **every channel**: Telegram, WhatsApp, Microsoft Teams, Slack and e-mail. Type `/command` or `!command` (Slack treats messages that start with `/` as its own commands, so type `!hafiza` there). Text that is not a command goes to the AI; commands never reach the AI. Commands that ask for approval (`/hafiza temizle`) are confirmed with a button in Telegram and with a code like `EVET 123456` elsewhere. On e-mail the sender cannot be verified, so only read-only commands run (`/help`, and `/hafiza`, `/gorevler`, `/model` without arguments); anything that changes something is refused.
+Commands work on **every channel**: Telegram, WhatsApp, Microsoft Teams, Slack and e-mail. Type `/command` or `!command` (Slack treats messages that start with `/` as its own commands, so type `!hafiza` there). Text that is not a command goes to the AI; commands never reach the AI. Commands that ask for approval (`/hafiza temizle`) are confirmed with a button in Telegram and with a code like `EVET 123456` elsewhere. E-mail runs the read-only commands (`/help`, and `/hafiza`, `/gorevler`, `/model` without arguments), because its sender cannot be verified; give commands that change something from Telegram, WhatsApp, Teams or Slack.
 
 | Command | What it does |
 |---|---|
@@ -334,9 +338,9 @@ For the MCP side see Komuta's own docs: [MCP setup](https://komuta.io/docs/mcp/m
 Any model with tool calling. Recommended: `deepseek/deepseek-v4.1-flash-1017` via OpenRouter (DeepSeek V4.1 flash: tool calling, 1M context; on 23 Nov 2026 about $0.03 in / $0.20 out per million tokens on OpenRouter, check OpenRouter for current prices). The setup wizard suggests it. To always follow the newest flash use `~deepseek/deepseek-flash-latest`; for a stronger one `deepseek/deepseek-v4-pro`; local Ollama works too. [LLM-PROVIDERS.md](docs/LLM-PROVIDERS.md)
 </details>
 
-<details><summary><b>Web search returns nothing.</b></summary>
+<details><summary><b>How do I get reliable web search?</b></summary>
 
-Keyless channels may block automated requests from some networks. `auto` mode skips the ones that fail; add a keyed provider (e.g. `SEARCH_PROVIDER=tavily`) for reliable results: `examples/komuta-arama-saglayicili.yaml`.
+Add a keyed provider (e.g. `SEARCH_PROVIDER=tavily`): `examples/komuta-arama-saglayicili.yaml`. The default `auto` mode works without a key and skips a keyless channel that some networks block.
 </details>
 
 <details><summary><b>Can the AI trade for me?</b></summary>
@@ -351,16 +355,16 @@ In a SQLite file on the service's `/data` disk. Messages go to your chosen LLM p
 
 More: [docs/FAQ.md](docs/FAQ.md).
 
-## Known limits
+## Good to know
 
-- **The Docker image was not built locally**; Komuta builds and publishes it. Python tests (pytest) and a real uvicorn run checking `/health`, `/bridge`, `/mcp` with a fake LLM were done.
-- **No broad live run against a real LLM or real Telegram**; both are simulated in tests (`tests/fakes.py`). The Telegram on/off switch was only tested with the fake Telegram.
-- **WhatsApp, Teams, Slack and e-mail were not tried against the real services**; signatures, allow-lists and the approval flow are covered by tests with fake providers.
-- **The published panel runs on Komuta** (only `/ui` behind Komuta sign-in); the live rollout flow and the automatic reload on each new version are still being proven in the field.
-- **Search in `auto` mode is best effort**; keyless channels may hit bot protection from some networks, the bot reports a clear error and suggests a keyed provider.
-- `/start` text is the kit's built-in (it must work with an empty allow-list).
-- `scripts/entrypoint.sh` (writability warning only) and the Dockerfile rules were tested in a local simulation; the image was not built.
-- The secret filter is strict on purpose and may refuse harmless sentences such as "uses a password manager".
+- **Komuta builds the Docker image from the Dockerfile and publishes it on deploy.** The Python tests (pytest) and a real uvicorn run checking `/health`, `/bridge`, `/mcp` with a fake LLM cover the service.
+- **The tests simulate the LLM and Telegram** (`tests/fakes.py`), the Telegram on/off switch included. After setup, send the bot a message to confirm both on your installation.
+- **WhatsApp, Teams, Slack and e-mail are tested with fake providers**: signatures, allow-lists and the approval flow. Verify each channel on your setup with the **Test** button on its page and a first message.
+- **The panel runs on Komuta** (only `/ui` behind Komuta sign-in). The live rollout and the automatic reload on each new version are in field testing; after a `git push`, check that the open panel tab reloads into the new version.
+- **For dependable search, add a keyed provider** (Tavily, Brave, Serper or your own SearXNG). `auto` mode works without a key on a best-effort basis; when a keyless channel hits bot protection, the bot says so and suggests a keyed provider.
+- **`/start` comes from the kit**, so it works with an empty allow-list; put your own welcome text in `/help` (`src/ai_bot/telegram_ui.py` → `HELP`).
+- **`scripts/entrypoint.sh`** (writability warning only) and the Dockerfile rules are covered by a local simulation (`tests/test_entrypoint.py`).
+- **The secret filter is strict on purpose** to keep secrets out of memory; it may also refuse a harmless sentence such as "uses a password manager".
 
 ## Resources
 

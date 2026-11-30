@@ -12,7 +12,7 @@
 1. Telegram'da **@BotFather**'ı aç, `/newbot` yaz.
 2. Bota bir görünen ad ve `_bot` ile biten bir kullanıcı adı ver.
 3. BotFather'ın verdiği `123456789:AA...` biçimindeki metin bot tokenıdır. Kimseyle paylaşma; repoya yazma.
-4. (İsteğe bağlı) Grupta kullanacaksan BotFather → `/setprivacy` → Disable, yoksa bot gruptaki düz mesajları görmez.
+4. (İsteğe bağlı) Grupta kullanacaksan BotFather → `/setprivacy` → Disable yap; böylece bot gruptaki düz mesajları görür.
 
 ## 2. Sohbet kimliği (`/id`)
 
@@ -40,7 +40,7 @@ Başka sağlayıcı (OpenAI, Groq, DeepSeek, yerel Ollama...) için: [LLM-PROVID
 2. Komuta panelinde bir **proje** oluştur (Stack proje yaratmaz) ve GitHub hesabını bağla (Git bağlantısı).
 3. `komuta.yaml` içindeki üç yer tutucuyu (`<proje-adi>`, `<git-baglanti-adi>`, `<kullanici>`) elle doldurman **gerekmez**; önceden elle doldurmak yine mümkündür ve isteğe bağlıdır. Konsol bunları 5. adımda sorar.
 4. (İsteğe bağlı) Yerelde doğrula: `.venv/bin/python ../stack-spec/tools/validate_stack.py komuta.yaml --allow-placeholders`.
-5. `console.komuta.io/stacks/new` → **Kaynak** → **komuta.yaml** kutusuna dosyayı yapıştır (ya da yükle) → **Plan oluştur**. Plan oluşmadan önce konsol bir pencere açıp YAML'ın açık bıraktığı değerleri sorar: **proje** (proje seçici), **Git bağlantısı** (bağlantı seçici) ve **repo** (o bağlantının repo listesinden tek seçim: fork'un); dosyanın açık bıraktığı serbest metin değerler boş bırakılırsa olduğu gibi kalır. Cevaplarını YAML'a yazar; plan onaylanana kadar hiçbir şey çalışmaz. Repo public olunca tek bağlantıyla da açabilirsin: `https://console.komuta.io/stacks/new?template=https://github.com/mustafazahter/km-ai/blob/main/komuta.yaml` (dosya herkese açık ve en çok 1 MiB olmalı; repo şimdilik özel olduğu için bu bağlantı henüz çalışmaz).
+5. `console.komuta.io/stacks/new` → **Kaynak** → **komuta.yaml** kutusuna dosyayı yapıştır (ya da yükle) → **Plan oluştur**. Plan oluşmadan önce konsol bir pencere açıp YAML'ın açık bıraktığı değerleri sorar: **proje** (proje seçici), **Git bağlantısı** (bağlantı seçici) ve **repo** (o bağlantının repo listesinden tek seçim: fork'un); dosyanın açık bıraktığı serbest metin değerler boş bırakılırsa olduğu gibi kalır. Cevaplarını YAML'a yazar; plan onaylanana kadar hiçbir şey çalışmaz. Tek bağlantıyla da açabilirsin: `https://console.komuta.io/stacks/new?template=https://github.com/mustafazahter/km-ai/blob/main/komuta.yaml` (dosya herkese açık ve en çok 1 MiB olmalı).
 6. **Yayınla** (zorunlu Secret yok). Build bitince servis `/health` ile hazır olur.
 7. Servis → **Loglar**: `Kurulum kodu` satırını bul. `https://<servis-adresi>/ui/` aç (önce Komuta girişi), kodla panel parolasını belirle ve sihirbazı izle: kanal seçimi, seçilen kanalın kurulumu (Telegram için token ve sohbet kimliği), yapay zekâ sağlayıcısı, arama ([ADMIN-UI.md](ADMIN-UI.md)). Secret ile vermek istersen `examples/komuta-env-ile.yaml`.
 
@@ -63,7 +63,7 @@ docker compose up --build
 
 İmaj uid 1000 ile çalışır ve `/data` imajda 1000'e aittir; varsayılan named volume ek ayar istemez. Bind mount (`./data:/data`) kullanırsan önce `chown 1000:1000 ./data` ([SECURITY.md](SECURITY.md#5-konteyner-kullanıcısı-ve-disk-sahipliği)).
 
-> Not: Docker imajı bu depoda henüz build edilerek denenmedi (yazım anında Docker servisi kapalıydı). Sorun görürsen issue aç.
+> Not: Komuta imajı yayında Dockerfile'dan kendisi derler. Sorun görürsen issue aç.
 
 ## 6. Python ile yerel (geliştirme)
 
@@ -89,7 +89,7 @@ curl -s -H "Authorization: Bearer dev-token-change-me-0123456789" -H 'Content-Ty
 | Belirti | Çözüm |
 |---|---|
 | Bot hiç cevap vermiyor | `TELEGRAM_BOT_TOKEN` doğru mu? Log'da "token reddedildi" var mı? Aynı token başka yerde polling yapıyorsa 409 görürsün; tek örnek çalıştır. |
-| Yalnız `/id` cevap veriyor | Sohbet kimliğin `ALLOWED_CHAT_IDS`'de değil. |
+| Yalnız `/id` cevap veriyor | Sohbet kimliğini `ALLOWED_CHAT_IDS`'e ekle. |
 | "AI servisine ulaşılamadı" | `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL` doğru mu; modelde kredi var mı? |
 | Log'da `entrypoint: WARNING ... not writable` | `/data` uygulama kullanıcısına (uid 1000) yazılabilir değil. Yerel bind mount ise `chown 1000:1000 ./data`; uygulama disk sahipliğini kendisi değiştirmez. |
 | web.search "bot protection" | DuckDuckGo bazı ağlardan otomatik isteği reddeder; `SEARCH_PROVIDER=tavily` veya `brave` kullan. |

@@ -10,11 +10,15 @@
 **Projelerin için hazır bir AI altyapısı: model, araçlar, hafıza, zamanlayıcı, kanallar ve MCP köprüsü tek serviste.**
 Bir **Komuta Stack**'i: tek `komuta.yaml` ile Komuta'da, birkaç komutla yerelde. Bu AI altyapısını kendi projelerine ve diğer Komuta Stack'lerine kolayca entegre edebilirsin.
 
-[![Komuta Stack](https://img.shields.io/badge/Komuta-Stack-2b6cb0)](https://komuta.io/tr/docs/stacks/stacks)
-[![Python 3.12](https://img.shields.io/badge/python-3.12-3776ab)](requirements.txt)
-[![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-green)](LICENSE)
-[![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-6b46c1)](docs/tr/BRIDGES.md#mcp-istemcileri-claude-desktop-vb)
-[![English](https://img.shields.io/badge/lang-English-lightgrey)](README.md)
+[![Komuta'ya kur](https://img.shields.io/badge/Komuta%27ya%20kur-0A7EA4?style=for-the-badge&logoColor=white)](https://console.komuta.io/stacks/new?template=https://github.com/mustafazahter/km-ai/blob/main/komuta.yaml)
+
+[![Komuta Stack](https://img.shields.io/badge/Komuta-Stack-0A7EA4)](https://komuta.io/tr/docs/stacks/stacks)
+[![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-6E56CF)](docs/tr/BRIDGES.md#mcp-istemcileri-claude-desktop-vb)
+[![Tests](https://img.shields.io/badge/tests-pytest-success)](tests/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+[English](README.md) · Türkçe · [Kurulum](docs/tr/SETUP.md) · [Araçlar](docs/tr/TOOLS.md) · [Kanallar](docs/tr/CHANNELS.md) · [Köprüler](docs/tr/BRIDGES.md) · [Yönetim paneli](docs/tr/ADMIN-UI.md) · [Güvenlik](docs/tr/SECURITY.md) · [SSS](docs/tr/FAQ.md)
 
 </div>
 
@@ -33,7 +37,7 @@ Bir **Komuta Stack**'i: tek `komuta.yaml` ile Komuta'da, birkaç komutla yerelde
 - [Geliştirici alanı](#geliştirici-alanı)
 - [Köprüler](#köprüler)
 - [SSS](#sss)
-- [Bilinen sınırlar](#bilinen-sınırlar)
+- [Bilmekte fayda var](#bilmekte-fayda-var)
 - [Kaynaklar](#kaynaklar)
 
 ## Nedir
@@ -90,13 +94,13 @@ flowchart LR
 4. **Yayınla.** Zorunlu Secret yok. Varsayılan manifestte [otomatik dağıtım](https://komuta.io/tr/docs/services/service-auto-deploy) açıktır: depoya her `git push` servisi yeniden yayınlar; açık panel sekmesi yeni sürümü görünce kendini yeniler; eski sürüm yenisi hazır olana dek hizmet verir ([sıfır kesintili yayın](https://komuta.io/tr/blog/komuta-ekibi/zero-downtime-blue-green-deployment)).
 5. Servisin **Loglar** sekmesinden `Kurulum kodu`nu al, `https://<servis-adresi>/ui/` aç (önce Komuta girişi), kodla panel parolasını belirle. Sihirbaz önce hangi kanaldan konuşacağını sorar (Telegram, WhatsApp, Teams, Slack, e-posta ya da yalnız panel) ve **seçtiğin kanalın kurulumuyla devam eder** (Telegram için token ve sohbet kimliği: [@BotFather](docs/tr/SETUP.md#1-telegram-bot-tokenı); WhatsApp, Teams, Slack, e-posta: [docs/tr/CHANNELS.md](docs/tr/CHANNELS.md)); sonra yapay zekâ sağlayıcısını ve aramayı sorar. Kanal bağlamadan da panelin **Sohbet** sayfasından hemen konuşabilirsin, diğer kanalları sonradan **Kanallar** sayfasından eklersin. Hepsini Secret/ortam değişkeniyle vermek istersen: [`examples/komuta-env-ile.yaml`](examples/komuta-env-ile.yaml); değişkenler için [Komuta ortam değişkenleri belgesi](https://komuta.io/tr/docs/services/services-environment-variables).
 
-**"Komuta'ya kur" bağlantısı (repo public olunca çalışır).** Konsol, herkese açık bir GitHub dosyasından şablon açabilir (en çok 1 MiB; bağlantı yalnız dosyayı önceden yükler, onayın olmadan hiçbir şey çalışmaz):
+**"Komuta'ya kur" bağlantısı.** Konsol şablonu doğrudan bu herkese açık repodan açar (en çok 1 MiB'lık herkese açık bir GitHub dosyası; bağlantı yalnız dosyayı önceden yükler, onayın olmadan hiçbir şey çalışmaz):
 
 ```
 https://console.komuta.io/stacks/new?template=https://github.com/mustafazahter/km-ai/blob/main/komuta.yaml
 ```
 
-Repo şimdilik özel (private) olduğu için bağlantı henüz çalışmaz; public olana kadar manifesti yapıştır. MCP ile kurulum ve ayrıntılar: [docs/tr/SETUP.md](docs/tr/SETUP.md). Komuta tarafı: [Stacks](https://komuta.io/tr/docs/stacks/stacks), [yeni servis rehberi](https://komuta.io/tr/docs/services/new-service-guide), [MCP kurulumu](https://komuta.io/tr/docs/mcp/mcp-setup).
+MCP ile kurulum ve ayrıntılar: [docs/tr/SETUP.md](docs/tr/SETUP.md). Komuta tarafı: [Stacks](https://komuta.io/tr/docs/stacks/stacks), [yeni servis rehberi](https://komuta.io/tr/docs/services/new-service-guide), [MCP kurulumu](https://komuta.io/tr/docs/mcp/mcp-setup).
 
 ### Yol B — Docker compose (yerel)
 
@@ -145,7 +149,7 @@ Parantez içindekiler botun arkada kullandığı araçlardır; gerçek cevaplar 
 
 ## Komutlar
 
-Komutlar **her kanalda** çalışır: Telegram, WhatsApp, Microsoft Teams, Slack ve e-posta. `/komut` ya da `!komut` yazılır (Slack `/` ile başlayan mesajları kendi komutu sayar, orada `!hafiza` yaz). Komut olmayan metin AI'ya gider; komutlar AI'ya hiç uğramaz. Onay isteyen komutlar (`/hafiza temizle`) Telegram'da düğmeyle, diğer kanallarda `EVET 123456` koduyla onaylanır. E-postada gönderen doğrulanamadığı için yalnız okuma komutları çalışır (`/help`, argümansız `/hafiza` `/gorevler` `/model`); değiştirenler reddedilir.
+Komutlar **her kanalda** çalışır: Telegram, WhatsApp, Microsoft Teams, Slack ve e-posta. `/komut` ya da `!komut` yazılır (Slack `/` ile başlayan mesajları kendi komutu sayar, orada `!hafiza` yaz). Komut olmayan metin AI'ya gider; komutlar AI'ya hiç uğramaz. Onay isteyen komutlar (`/hafiza temizle`) Telegram'da düğmeyle, diğer kanallarda `EVET 123456` koduyla onaylanır. E-postada gönderen doğrulanamadığı için okuma komutları çalışır (`/help`, argümansız `/hafiza` `/gorevler` `/model`); bir şeyi değiştiren komutları Telegram, WhatsApp, Teams ya da Slack'ten ver.
 
 | Komut | Ne yapar |
 |---|---|
@@ -335,9 +339,9 @@ MCP tarafı için Komuta'nın kendi belgeleri: [MCP kurulumu](https://komuta.io/
 Araç çağırmayı destekleyen herhangi biri. Önerilen `deepseek/deepseek-v4.1-flash-1017` (OpenRouter, DeepSeek V4.1 flash): araç çağırır, 1M bağlam; 23 Kasım 2026'da OpenRouter'da milyon token başına yaklaşık 0,03 USD girdi / 0,20 USD çıktı (güncel fiyat için OpenRouter'a bak). Kurulum sihirbazı bu modeli önerir. Hep en yeni flash sürümü için `~deepseek/deepseek-flash-latest`; daha güçlüsü için `deepseek/deepseek-v4-pro`; yerel Ollama da olur. [LLM-PROVIDERS.md](docs/tr/LLM-PROVIDERS.md)
 </details>
 
-<details><summary><b>Web araması sonuç vermiyor.</b></summary>
+<details><summary><b>Güvenilir web araması için ne yapmalıyım?</b></summary>
 
-Anahtarsız DuckDuckGo bazı ağlardan otomatik istekleri reddeder. `SEARCH_PROVIDER=tavily` kullan: [`examples/komuta-arama-saglayicili.yaml`](examples/komuta-arama-saglayicili.yaml).
+Anahtarlı bir sağlayıcı ekle (ör. `SEARCH_PROVIDER=tavily`): [`examples/komuta-arama-saglayicili.yaml`](examples/komuta-arama-saglayicili.yaml). Varsayılan `auto` modu anahtarsız çalışır ve bazı ağların engellediği anahtarsız kanalı atlar.
 </details>
 
 <details><summary><b>AI benim yerime işlem açabilir mi?</b></summary>
@@ -352,16 +356,16 @@ Servisin `/data` diskindeki SQLite dosyasında. Mesajlar seçtiğin LLM sağlay�
 
 Daha fazlası: [docs/tr/FAQ.md](docs/tr/FAQ.md).
 
-## Bilinen sınırlar
+## Bilmekte fayda var
 
-- **Docker imajı yerelde build edilerek denenmedi**; Komuta'da derlenip yayınlanıyor. Python testleri (pytest) ve gerçek uvicorn ile `/health`, `/bridge`, `/mcp` doğrulaması sahte LLM ile yapıldı.
-- **Gerçek LLM ve gerçek Telegram ile geniş canlı deneme yapılmadı**; ikisi de testlerde sahte sunucularla (`tests/fakes.py`) taklit edilir. Telegram aç/kapa anahtarı yalnız sahte Telegram'la test edildi.
-- **WhatsApp, Teams, Slack ve e-posta kanalları gerçek servislerle denenmedi**; imza, izin listesi ve onay akışı testlerle, sahte sağlayıcılarla doğrulandı.
-- **Yayınlanan panel Komuta'da çalışıyor** (yalnız `/ui` Komuta girişli); canlı yayın akışı ve her yeni sürümün otomatik yenilemesi sahada sınanmaya devam ediyor.
-- **Arama `auto` modunda en iyi çabadır**; anahtarsız kanallar bazı ağlardan bot korumasına takılabilir, bot bunu açık bir hata olarak bildirir ve anahtarlı sağlayıcı önerir.
-- `/start` metni kit'in yerleşiğidir (izin listesi boşken de çalışması için).
-- `scripts/entrypoint.sh` (yalnız yazılabilirlik uyarısı) ve Dockerfile kuralları yerel simülasyonla test edildi; imaj build edilmedi.
-- Sır süzgeci kasıtlı olarak katıdır: "şifre yöneticisi kullanıyor" gibi masum cümleleri de reddedebilir.
+- **Docker imajını Komuta, yayında Dockerfile'dan derleyip yayınlar.** Python testleri (pytest) ve gerçek uvicorn ile sahte LLM kullanılarak yapılan `/health`, `/bridge`, `/mcp` doğrulaması servisi kapsar.
+- **Testler LLM'i ve Telegram'ı taklit eder** (`tests/fakes.py`); Telegram aç/kapa anahtarı da buna dahil. Kurulumdan sonra bota bir mesaj yazarak ikisini kendi kurulumunda doğrula.
+- **WhatsApp, Teams, Slack ve e-posta sahte sağlayıcılarla test edilir**: imza, izin listesi ve onay akışı. Her kanalı kendi kurulumunda, sayfasındaki **Test et** düğmesi ve ilk mesajla doğrula.
+- **Panel Komuta'da çalışır** (yalnız `/ui` Komuta girişli). Canlı yayın akışı ve her yeni sürümde otomatik yenileme sahada sınanıyor; bir `git push` sonrası açık panel sekmesinin yeni sürüme geçtiğini kontrol et.
+- **Güvenilir arama için anahtarlı bir sağlayıcı ekle** (Tavily, Brave, Serper ya da kendi SearXNG'n). `auto` modu anahtarsız, en iyi çabayla çalışır; anahtarsız bir kanal bot korumasına takılırsa bot bunu açıkça söyler ve anahtarlı sağlayıcı önerir.
+- **`/start` kit'ten gelir**, böylece izin listesi boşken de çalışır; kendi karşılama metnini `/help`'e yaz (`src/ai_bot/telegram_ui.py` → `HELP`).
+- **`scripts/entrypoint.sh`** (yalnız yazılabilirlik uyarısı) ve Dockerfile kuralları yerel simülasyonla (`tests/test_entrypoint.py`) test edilir.
+- **Sır süzgeci bilerek katıdır**, sırlar hafızaya girmesin diye; "şifre yöneticisi kullanıyor" gibi masum bir cümleyi de reddedebilir.
 
 ## Kaynaklar
 

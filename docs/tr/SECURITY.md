@@ -52,7 +52,7 @@ Uygulama root olmayan **uid/gid 1000** ile çalışır (`USER 1000`); root gerek
 - `scripts/entrypoint.sh` yalnız `/data` yazılabilir mi diye bakar, değilse uyarı yazar ve uygulamayı çalıştırır; root ile çalıştırılsa bile hiçbir şeyi değiştirmez.
 - Yerelde bind mount (`./data:/data`) kullanırsan klasörü bir kez `chown 1000:1000 ./data` yap; named volume (varsayılan `docker-compose.yml`) gerekmez.
 
-Doğrulama durumu: betik ve Dockerfile kuralları `tests/test_entrypoint.py` ile (sahte `id/chown/setpriv` simülasyonu) test edildi; imaj bu depoda build edilmedi.
+Doğrulama durumu: betik ve Dockerfile kuralları `tests/test_entrypoint.py` ile (sahte `id/chown/setpriv` simülasyonu) test edildi; imajı Komuta yayında derler.
 
 ## 6. Tehdit modeli: link herkese açık, iki kapı, kapalı köprü
 

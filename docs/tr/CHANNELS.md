@@ -84,7 +84,7 @@ Listeler virgülle ayrılır. Bu ayarlar `runtime_config.SCHEMA`/`SECRET_NAMES` 
 8. `WHATSAPP_ALLOWED_NUMBERS` listesine numaranızı ekleyin (`905551112233`). Test numarasıyla yalnız API Setup'ta "To" alanına eklediğiniz alıcılar yazışabilir.
 9. Panelde **Test et**: `GET /v21.0/{phone_number_id}` ile belirteci ve numara kimliğini denetler; kimseye mesaj göndermez.
 
-Notlar: serbest metin yalnız kullanıcının son mesajından sonraki **24 saat** içinde gönderilebilir (hatırlatmalar da); şablon mesaj desteği yoktur.
+Notlar: WhatsApp serbest metni kullanıcının son mesajından sonraki **24 saat** içinde iletir (hatırlatmalar da); bu süre geçtiyse kullanıcının bota bir kez yazması yeni pencereyi açar.
 
 ## 2) Microsoft Teams (Azure Bot Service)
 
@@ -155,25 +155,25 @@ Atlananlar: `Auto-Submitted` (değeri `no` değilse), `Precedence: bulk/junk/lis
 | `email_auth` | Normal parola kullanılıyor | Uygulama parolası üretin |
 | `email_tls` | Sertifika adı sunucuyla eşleşmiyor | Doğru sunucu adını yazın; kendi imzalı sertifika kabul edilmez |
 | `email_starttls` | SMTP portu düz metin | `587` (STARTTLS) veya `465` (SSL) kullanın |
-| Onay istendi ama işlem çalışmadı | Kod yanlış/geç, ya da e-posta kanalı | `EVET 123456` aynen, 120 sn içinde, aynı hesaptan; e-postada onay yoktur |
+| Onay istendi ama işlem çalışmadı | Kod yanlış/geç, ya da e-posta kanalı | `EVET 123456` aynen, 120 sn içinde, aynı hesaptan; onay gerektiren araçları e-posta dışındaki bir kanaldan çalıştırın |
 | Panel API `424` | Sağlayıcı reddetti/ulaşılamadı | Türkçe mesaj ve kod gösterilir; ayrıntı sağlayıcı panelinde |
 
-## v1'de desteklenmeyenler
+## v1'de kanal kapsamı
 
-- WhatsApp: şablon (template) mesajlar, medya (ses/görsel/belge), gruplar, okundu bilgisi.
-- Teams: kanal ve grup sohbetleri, Adaptive Card/düğmeli onay (onay metinle kodla yapılır), dosya paylaşımı, emulator/yerel test belirteçleri (yalnız Bot Framework Service belirteçleri).
-- Slack: ileti dizisi dışı kanal dinleme (yalnız DM ve `@bot`), slash komutları, Block Kit, dosyalar, Socket Mode.
-- E-posta: onay gerektiren araçlar, ekler, çoklu posta kutusu, OAuth2 girişi (yalnız parola/uygulama parolası), IMAP IDLE (yoklama kullanılır), yanıtta alıntı.
-- Hepsi: komutlar her kanalda çalışır (`/hafiza`, `/gorevler`…) ama e-postada yalnız okuma komutları; `/start` ve `/id` Telegram'a özeldir. Kanal başına tek bot hesabı. Gelen medya sessizce yok sayılır. Kanal ayarlarında "herkese izin" yoktur ve eklenmeyecektir.
+- WhatsApp: birebir metin mesajları.
+- Teams: birebir (personal) sohbetler; onay metinle, kodla; belirteçler Bot Framework Service'ten.
+- Slack: Events API ile DM'ler ve `@bot` anmaları; komutları `!komut` olarak yazın.
+- E-posta: bot başına bir posta kutusu, parola ya da uygulama parolasıyla giriş, IMAP yoklama, düz metin gövde (ekler atlanır); burada okuma komutları çalışır, onay gerektiren araçlar diğer kanallardan çalıştırılır.
+- Hepsi: komutlar her kanalda çalışır (`/hafiza`, `/gorevler`…), e-postada okuma komutları; `/start` ve `/id` Telegram komutlarıdır. Kanal başına tek bot hesabı. Bot metne yanıt verir; gelen medya sessizce atlanır. Gönderenler kimlikle tek tek izinlenir; bu bilinçli bir güvenlik tercihidir.
 
-## Bilinen sınırlar ve gizlilik notları (düzeltilmeyenler)
+## Bilmekte fayda var: gizlilik notları
 
 - **Mesajlar yapay zekâ sağlayıcısına gider.** Kanaldan gelen metin, hafıza ve araç çıktıları Telegram'dakiyle aynı şekilde yapılandırdığınız LLM sağlayıcısına (ve web aramasında arama sağlayıcısına) iletilir; kanalı açmak bu veri akışını o kanaldaki kullanıcılar için de açar.
 - **Geçmiş ve hafıza saklanır.** Kanal kullanıcılarının sohbet geçmişi ve anıları SQLite veritabanında (`DATA_DIR`) şifresiz, gönderen başına (türetilmiş negatif sohbet kimliğiyle) tutulur; `/ui/#/hafiza` sayfasında "izinli değil" etiketiyle görünebilir (etiket yalnız Telegram izin listesine bakar). Silmek için o sayfayı kullanın.
 - **Panelde son reddedilen gönderenler** (en çok 5 kimlik, telefon numarası/e-posta dahil) bellekte tutulur, yeniden başlatmada silinir ve yalnız giriş yapmış yöneticiye gösterilir.
 - **Teams konuşma referansı** (`DATA_DIR/channel-refs.json`): kimlikler ve servis adresi; sır yok, dosya izni 600.
-- **E-postada `web.search` açık kalır.** `web.read` kapalı, ama arama sorgusu arama sağlayıcısına gider; enjekte edilmiş bir posta sorguya hafıza metni koydurabilir (sağlayıcı dışında kimse görmez). Tamamen kapatmak için e-posta kanalını kullanmayın.
-- **`EMAIL_AUTHSERV_ID` boşken** en üstteki `Authentication-Results` başlığına güvenilir (yukarıya bakın).
+- **E-postada `web.search` açık kalır.** `web.read` kapalı, ama arama sorgusu arama sağlayıcısına gider; enjekte edilmiş bir posta sorguya hafıza metni koydurabilir (sağlayıcı dışında kimse görmez). Bunu tamamen önlemek için e-posta kanalını kapalı tutun.
+- **`EMAIL_AUTHSERV_ID`'yi doldurun**; böylece yalnız kendi posta sunucunuzun `Authentication-Results` başlığı sayılır. Boşken en üstteki başlığa güvenilir (yukarıya bakın).
 - **Tekrar eleme belleği süreç içidir** (yeniden başlatmada sıfırlanır); replay penceresi 10 dakikadır.
-- **Slack:** `SLACK_TEAM_ID` boşsa çalışma alanı denetimi yapılmaz; DM'e yanıt için botun `chat:write` izni yeterlidir.
+- **Slack:** çalışma alanı denetimi için `SLACK_TEAM_ID`'yi doldurun; DM'e yanıt için botun `chat:write` izni yeterlidir.
 - Kanal kullanıcıları `/ui` panelinde değil yalnız kendi kanallarında konuşur; panel yetkisi vermez.

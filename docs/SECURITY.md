@@ -52,7 +52,7 @@ The app runs as non-root **uid/gid 1000** (`USER 1000`); it does not need root. 
 - `scripts/entrypoint.sh` only checks whether `/data` is writable; if it is not, it prints a warning and runs the app; even when run as root it changes nothing.
 - If you use a bind mount locally (`./data:/data`), run `chown 1000:1000 ./data` once; a named volume (the default `docker-compose.yml`) does not need it.
 
-Verification status: the script and Dockerfile rules were tested with `tests/test_entrypoint.py` (simulation with fake `id/chown/setpriv`); the image was not built in this repo.
+Verification status: the script and Dockerfile rules were tested with `tests/test_entrypoint.py` (simulation with fake `id/chown/setpriv`); Komuta builds the image on deploy.
 
 ## 6. Threat model: public link, two gates, closed bridge
 

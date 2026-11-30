@@ -12,7 +12,7 @@ Contents: [1. Telegram bot token](#1-telegram-bot-token) · [2. Chat id](#2-chat
 1. In Telegram, open **@BotFather** and type `/newbot`.
 2. Give the bot a display name and a username ending in `_bot`.
 3. The text BotFather gives you in the form `123456789:AA...` is the bot token. Do not share it with anyone; do not write it into the repo.
-4. (Optional) If you will use it in a group, go to BotFather → `/setprivacy` → Disable, otherwise the bot does not see plain messages in the group.
+4. (Optional) If you will use it in a group, go to BotFather → `/setprivacy` → Disable so the bot sees plain messages in the group.
 
 ## 2. Chat id (`/id`)
 
@@ -40,7 +40,7 @@ For another provider (OpenAI, Groq, DeepSeek, local Ollama...): [LLM-PROVIDERS.m
 2. In the Komuta panel, create a **project** (a Stack does not create a project) and connect your GitHub account (Git connection).
 3. You do **not** need to fill the three placeholders (`<proje-adi>`, `<git-baglanti-adi>`, `<kullanici>`) in `komuta.yaml` by hand; filling them yourself first stays possible and optional. The console asks for them in step 5.
 4. (Optional) Validate locally: `.venv/bin/python ../stack-spec/tools/validate_stack.py komuta.yaml --allow-placeholders`.
-5. `console.komuta.io/stacks/new` → **Source** (UI label: "Kaynak") → paste the file into the **komuta.yaml** box (or upload it) → **Create plan** (UI label: "Plan oluştur"). Before the plan is created, the console opens a window and asks for the values the YAML leaves open: the **project** (project picker), the **Git connection** (connection picker) and the **repository** (one pick from that connection's repo list: your fork); free-text values the file leaves open are kept as they are if you leave them empty. It writes your answers into the YAML; nothing runs until you approve the plan. Once the repo is public you can open it with one link: `https://console.komuta.io/stacks/new?template=https://github.com/mustafazahter/km-ai/blob/main/komuta.yaml` (the file must be public and at most 1 MiB; the repo is private for now, so this link does not work yet).
+5. `console.komuta.io/stacks/new` → **Source** (UI label: "Kaynak") → paste the file into the **komuta.yaml** box (or upload it) → **Create plan** (UI label: "Plan oluştur"). Before the plan is created, the console opens a window and asks for the values the YAML leaves open: the **project** (project picker), the **Git connection** (connection picker) and the **repository** (one pick from that connection's repo list: your fork); free-text values the file leaves open are kept as they are if you leave them empty. It writes your answers into the YAML; nothing runs until you approve the plan. You can also open it with one link: `https://console.komuta.io/stacks/new?template=https://github.com/mustafazahter/km-ai/blob/main/komuta.yaml` (the file must be public and at most 1 MiB).
 6. **Publish** (UI label: "Yayınla"; there is no required Secret). When the build finishes, the service is ready at `/health`.
 7. Service → **Logs** (UI label: "Loglar"): find the `Kurulum kodu` ("Setup code") line. Open `https://<servis-adresi>/ui/` (service address; Komuta sign-in first), set the panel password with the code and follow the wizard: channel choice, setup of the chosen channel (for Telegram the token and chat id), AI provider, search ([ADMIN-UI.md](ADMIN-UI.md)). If you want to supply values as Secrets, use `examples/komuta-env-ile.yaml`.
 
@@ -63,7 +63,7 @@ docker compose up --build
 
 The image runs as uid 1000 and `/data` is owned by 1000 in the image; the default named volume needs no extra setup. If you use a bind mount (`./data:/data`), first run `chown 1000:1000 ./data` ([SECURITY.md](SECURITY.md#5-container-user-and-disk-ownership)).
 
-> Note: the Docker image has not yet been built and tried in this repo (the Docker service was down at the time of writing). If you see a problem, open an issue.
+> Note: Komuta builds the image from the Dockerfile on deploy. If you see a problem, open an issue.
 
 ## 6. Local with Python (development)
 
@@ -91,7 +91,7 @@ curl -s -H "Authorization: Bearer dev-token-change-me-0123456789" -H 'Content-Ty
 | Symptom | Fix |
 |---|---|
 | The bot never answers | Is `TELEGRAM_BOT_TOKEN` correct? Does the log say "token reddedildi" ("token rejected")? If the same token is polling somewhere else you will see 409; run a single instance. |
-| Only `/id` answers | Your chat id is not in `ALLOWED_CHAT_IDS`. |
+| Only `/id` answers | Add your chat id to `ALLOWED_CHAT_IDS`. |
 | "AI servisine ulaşılamadı" ("AI service unreachable") | Are `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL` correct; does the model have credit? |
 | `entrypoint: WARNING ... not writable` in the log | `/data` is not writable by the app user (uid 1000). If it is a local bind mount, run `chown 1000:1000 ./data`; the app does not change the disk ownership itself. |
 | web.search "bot protection" | DuckDuckGo rejects automated requests from some networks; use `SEARCH_PROVIDER=tavily` or `brave`. |

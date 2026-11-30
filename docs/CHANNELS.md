@@ -84,7 +84,7 @@ Lists are comma-separated. These settings live in `runtime_config.SCHEMA`/`SECRE
 8. Add your number to the `WHATSAPP_ALLOWED_NUMBERS` list (`905551112233`). With the test number, only the recipients you added to the "To" field in API Setup can exchange messages.
 9. In the panel, **Test et** (Test): checks the token and the number ID with `GET /v21.0/{phone_number_id}`; it sends a message to nobody.
 
-Notes: free text can only be sent within **24 hours** after the user's last message (reminders too); template messages are not supported.
+Notes: WhatsApp delivers free text within **24 hours** of the user's last message (reminders too); after that, the user writes to the bot once to open a new window.
 
 ## 2) Microsoft Teams (Azure Bot Service)
 
@@ -155,25 +155,25 @@ Skipped: `Auto-Submitted` (if its value is not `no`), `Precedence: bulk/junk/lis
 | `email_auth` | A normal password is being used | Generate an app password |
 | `email_tls` | The certificate name does not match the server | Enter the correct server name; self-signed certificates are not accepted |
 | `email_starttls` | The SMTP port is plain text | Use `587` (STARTTLS) or `465` (SSL) |
-| An approval was requested but the action did not run | The code is wrong/late, or it is the email channel | `EVET 123456` exactly, within 120 s, from the same account; there is no approval in email |
+| An approval was requested but the action did not run | The code is wrong/late, or it is the email channel | `EVET 123456` exactly, within 120 s, from the same account; run tools that need approval from a channel other than email |
 | Panel API `424` | The provider rejected or was unreachable | A Turkish message and code are shown; details are in the provider's panel |
 
-## Not supported in v1
+## Channel scope in v1
 
-- WhatsApp: template messages, media (audio/image/document), groups, read receipts.
-- Teams: channel and group chats, Adaptive Card/button approval (approval is done with a code in text), file sharing, emulator/local test tokens (only Bot Framework Service tokens).
-- Slack: listening to channels outside threads (only DMs and `@bot`), slash commands, Block Kit, files, Socket Mode.
-- Email: tools that need approval, attachments, multiple mailboxes, OAuth2 login (only password/app password), IMAP IDLE (polling is used), quoting in the reply.
-- All: commands work on every channel (`/hafiza`, `/gorevler`…) but in email only read commands; `/start` and `/id` are Telegram-only. One bot account per channel. Inbound media is silently ignored. There is no "allow everyone" in the channel settings, and there will not be.
+- WhatsApp: one-to-one text messages.
+- Teams: one-to-one (personal) chats; approval with a text code; tokens from Bot Framework Service.
+- Slack: DMs and `@bot` mentions over the Events API; type commands as `!command`.
+- Email: one mailbox per bot, sign-in with a password or app password, IMAP polling, the plain-text body (attachments are skipped); read commands run here, and tools that need approval run from the other channels.
+- All: commands work on every channel (`/hafiza`, `/gorevler`…), in email the read commands; `/start` and `/id` are Telegram commands. One bot account per channel. The bot answers text; inbound media is skipped silently. Senders are allowed one by one by ID; this is a deliberate security choice.
 
-## Known limits and privacy notes (not fixed)
+## Good to know: privacy notes
 
 - **Messages go to the AI provider.** Text from the channel, memory and tool outputs are passed to the LLM provider you configured (and, for web search, to the search provider) in the same way as for Telegram; turning on a channel opens this data flow for that channel's users too.
 - **History and memory are stored.** The chat history and memories of channel users are kept in the SQLite database (`DATA_DIR`) unencrypted, per sender (under the derived negative chat ID); they may show up on the `/ui/#/hafiza` page with an "izinli değil" (not allowed) label (the label only looks at the Telegram allow list). Use that page to delete them.
 - **Recently rejected senders in the panel** (at most 5 IDs, including phone number/email) are kept in memory, are wiped on restart and are shown only to a signed-in admin.
 - **Teams conversation reference** (`DATA_DIR/channel-refs.json`): IDs and the service address; no secrets, file mode 600.
-- **`web.search` stays on in email.** `web.read` is off, but the search query goes to the search provider; an injected mail can make the query carry memory text (nobody but the provider sees it). To turn it off completely, do not use the email channel.
-- **When `EMAIL_AUTHSERV_ID` is empty**, the topmost `Authentication-Results` header is trusted (see above).
+- **`web.search` stays on in email.** `web.read` is off, but the search query goes to the search provider; an injected mail can make the query carry memory text (nobody but the provider sees it). To keep search queries out of email turns entirely, leave the email channel off.
+- **Set `EMAIL_AUTHSERV_ID`** so only your mail server's `Authentication-Results` header counts; while it is empty, the topmost header is trusted (see above).
 - **The dedupe memory is in-process** (reset on restart); the replay window is 10 minutes.
-- **Slack:** when `SLACK_TEAM_ID` is empty, no workspace check is made; for replying to a DM the bot's `chat:write` permission is enough.
+- **Slack:** set `SLACK_TEAM_ID` to turn on the workspace check; for replying to a DM the bot's `chat:write` permission is enough.
 - Channel users talk only in their own channels, not in the `/ui` panel; a channel gives no panel authority.

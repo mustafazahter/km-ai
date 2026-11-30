@@ -11,7 +11,7 @@
 İçindekiler
 
 1. [Ekranlar](#1-ekranlar)
-2. [İlk açılış: iki kapı](#2-ilk-açılış-iki-kapı)
+2. [İlk açılış: iki kapı](#2-ilk-acilis-iki-kapi)
 3. [Kurulum sihirbazı](#3-kurulum-sihirbazı)
 4. [Ortam değişkenleri ve sihirbaz](#4-ortam-değişkenleri-ve-sihirbaz)
 5. [Köprü, MCP ve webhook](#5-köprü-mcp-ve-webhook)
@@ -38,6 +38,8 @@
 | Entegrasyonlar | `/ui/#/kopru` | `/bridge`, `/mcp`, `/hook` aç/kapat, token ve webhook sırrı üret/yenile/iptal (bir kez gösterilir, kopyala düğmesi), kopyala-yapıştır örnekler, denetim kaydı. |
 | Hafıza, Görevler | `/ui/#/hafiza`, `/ui/#/gorevler` | Sohbet bazlı anılar (ara, sil), zamanlanmış görevler (iptal). |
 | Araçlar, Günlük | `/ui/#/araclar`, `/ui/#/gunluk` | Yerleşik/plugin/köprü araçları (onay gerekenler işaretli), redakteli log ve olaylar. |
+
+<a id="2-ilk-acilis-iki-kapi"></a>
 
 ## 2. İlk açılış: iki kapı
 
